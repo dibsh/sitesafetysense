@@ -1,187 +1,57 @@
-# 🎯 Purwa YOLO - Object Detection App
+# 🏗️ SiteSense – Smarter Construction Safety
 
-Aplikasi Object Detection berbasis YOLOv12 dengan Streamlit untuk deteksi Construction Equipment, Vehicle, dan Fruit.
+**An AI-powered construction safety monitoring application using computer vision to detect workers, assess PPE compliance, and generate safety insights.**
 
-![Python](https://img.shields.io/badge/python-3.11-blue.svg)
-![Poetry](https://img.shields.io/badge/poetry-dependency%20management-blue)
-![Streamlit](https://img.shields.io/badge/streamlit-app-red)
-![YOLO](https://img.shields.io/badge/YOLOv12-ultralytics-green)
+SiteSense uses **YOLO26n** to analyse uploaded construction site images, identifying workers and their Personal Protective Equipment (PPE), including safety helmets and high-visibility vests.
 
-## 📁 Project Structure
+## ✨ Key Features
+
+- **Object Detection:** Identifies workers, helmets, missing helmets, vests, and missing vests.
+- **PPE Compliance Assessment:** Evaluates individual workers based on detected PPE.
+- **Safety Statistics:** Summarises worker counts and overall compliance rates.
+- **Safety Insights:** Identifies potential PPE violations and generates recommendations.
+- **Interactive Dashboard:** Displays annotated images, detection results, and safety analysis.
+
+## 🧠 Model Information
+
+- **Architecture:** YOLO26n (Nano)
+- **Framework:** Ultralytics
+- **Classes:** `person`, `helmet`, `no-helmet`, `vest`, `no-vest`
+
+
+## 🛠️ Technology Stack
+
+- Python
+- YOLO26n / Ultralytics
+- Streamlit
+- Poetry
+
+## 🚀 Getting Started 
+
+### Streamlit Simulation
+
+Streamlit link: [SiteSense Website](https://moviediscovery-cinemind.streamlit.app/#cine-mind)
+
+### Local Installation
+
+**1. Clone the repository**
 
 ```
-purwa_yolo/
-├── models/                          # Folder untuk model .pt (gitignored)
-│   ├── best_construction.pt
-│   ├── best_vehicle.pt
-│   └── best_fruit.pt
-├── src/purwa_yolo/                  # Source code aplikasi
-│   ├── __init__.py
-│   └── main.py                      # Streamlit app
-├── training_code/                   # Jupyter notebooks untuk training
-│   ├── Train YOLOv12 Construction.ipynb
-│   └── Train YOLOv12 Vehicle.ipynb
-├── tests/
-├── pyproject.toml                   # Poetry dependencies
-└── README.md
-```
 
-## 🎓 Training Model di Google Colab
-
-### Step 1: Upload Notebook ke Google Colab
-
-1. Buka [Google Colab](https://colab.research.google.com/)
-2. Klik **File** → **Upload notebook**
-3. Upload salah satu notebook dari folder `training_code/`:
-   - `Train YOLOv12 Construction.ipynb`
-   - `Train YOLOv12 Vehicle.ipynb`
-
-### Step 2: Setup GPU di Colab
-
-1. Klik **Runtime** → **Change runtime type**
-2. Pilih **Hardware accelerator**: **T4 GPU** atau **A100 GPU** (jika available)
-3. Klik **Save**
-
-### Step 3: Jalankan Training
-
-Jalankan semua cell secara berurutan:
+**2. Install dependencies**
 
 ```bash
-# Cell 1: Install dependencies
-!pip install ultralytics roboflow
-
-# Cell 2: Import libraries
-from ultralytics import YOLO
-from roboflow import Roboflow
-
-# Cell 3: Download dataset dari Roboflow
-# (Kode akan ada di notebook)
-
-# Cell 4: Training
-model = YOLO('yolov8n.pt')  # atau yolov12n.pt
-results = model.train(
-    data='path/to/data.yaml',
-    epochs=100,
-    imgsz=640,
-    batch=16,
-    name='my_model'
-)
-
-# Cell 5: Validasi
-model.val()
-
-# Cell 6: Test inference
-model.predict('test_image.jpg', save=True)
-```
-
-### Step 4: Download Model
-
-Setelah training selesai:
-
-1. Model akan tersimpan di `/content/runs/detect/my_model/weights/best.pt`
-2. Download file dengan klik kanan → **Download**
-3. Rename sesuai kebutuhan:
-   - `best_construction.pt`
-   - `best_vehicle.pt`
-   - `best_fruit.pt`
-
-### Step 5: Pindahkan Model ke Project
-
-Setelah download, pindahkan file `.pt` ke folder `models/` di project:
-
-```bash
-# Di terminal local
-mv ~/Downloads/best.pt ./models/best_construction.pt
-```
-
-## 🚀 Local Development Setup
-
-### Prerequisites
-
-- Python 3.11+
-- Poetry (untuk dependency management)
-- pyenv (recommended untuk version management)
-
-### Installation Steps
-
-#### 1. Clone Repository
-
-```bash
-git clone https://github.com/hermansh-id/purwa_yolo.git
-cd purwa_yolo
-```
-
-#### 2. Setup Python Version
-
-```bash
-# Install Python 3.11.9
-pyenv install 3.11.9
-
-# Set local Python version
-pyenv shell 3.11.9
-```
-
-#### 3. Install Dependencies dengan Poetry
-
-```bash
-# Install Poetry jika belum ada
-curl -sSL https://install.python-poetry.org | python3 -
-
-# Install project dependencies
 poetry install
-
-# Atau install manual dependencies
-poetry add numpy streamlit supervision ultralytics pillow
 ```
 
-#### 4. Tambahkan Model Files
-
-Pastikan file model `.pt` ada di folder `models/`:
+**3. Run the application**
 
 ```bash
-ls models/
-# Output:
-# best_construction.pt
-# best_vehicle.pt
-# best_fruit.pt
-```
-
-> **Note**: File model tidak di-commit ke git karena ukurannya besar. 
-> Anda perlu training sendiri atau mendapatkan dari tim.
-
-## 🎯 Cara Menggunakan App
-
-### Jalankan Aplikasi
-
-```bash
-# Menggunakan Poetry
 poetry run streamlit run src/purwa_yolo/main.py
-
-# Atau aktifkan virtual environment dulu
-poetry shell
-streamlit run src/purwa_yolo/main.py
 ```
 
-### Akses Aplikasi
+## 📌 Project Note
 
-Buka browser dan akses:
-```
-Local URL: http://localhost:8501
-Network URL: http://192.168.x.x:8501
-```
+SiteSense is a prototype for AI-assisted construction safety monitoring. Its results and recommendations are intended to support, not replace, professional safety inspections. Further improvements still required.
 
-### Langkah Penggunaan
-
-1. **Pilih Model**: Pilih use case dari dropdown:
-   - Construction Equipment
-   - Vehicle
-   - Fruit
-
-2. **Upload Image**: Klik "Browse files" dan pilih gambar
-   - Format: JPG, JPEG, PNG, WEBP
-
-3. **Detect Objects**: Klik tombol "🔍 Detect Objects"
-
-4. **Lihat Hasil**:
-   - Gambar dengan bounding boxes
-   - Metrics jumlah objek per class
+**From object detection to actionable safety insights.**
