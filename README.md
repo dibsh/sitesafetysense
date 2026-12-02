@@ -30,7 +30,7 @@ SiteSense uses **YOLO26n** to analyse uploaded construction site images, identif
 
 ### Streamlit Simulation
 
-Streamlit link: [SiteSense Website](https://moviediscovery-cinemind.streamlit.app/#cine-mind)
+Streamlit link: [SiteSense Website](https://constructionsafety-sitesense.streamlit.app/)
 
 ### Local Installation
 
