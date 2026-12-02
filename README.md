@@ -36,8 +36,6 @@ Streamlit link: [SiteSense Website](https://constructionsafety-sitesense.streaml
 
 **1. Clone the repository**
 
-```
-
 **2. Install dependencies**
 
 ```bash
